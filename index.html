@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2048</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1 class="title">2048</h1>
+      <div class="hud" aria-label="Score board">
+        <div class="hud-item">
+          <div class="hud-label">Score</div>
+          <div id="score-el" class="hud-value">0</div>
+        </div>
+        <div class="hud-item">
+          <div class="hud-label">Best</div>
+          <div id="best-score-el" class="hud-value">0</div>
+        </div>
+      </div>
+
+      <div id="board-root" class="board-root" aria-label="2048 game board"></div>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

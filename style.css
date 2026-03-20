@@ -1,0 +1,189 @@
+/* Minimal styling for the DOM-grid board */
+:root {
+  --board-size: min(90vw, 360px);
+  --tile-gap: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: #faf8ef;
+  color: #776e65;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 24px 16px;
+  gap: 16px;
+}
+
+.hud {
+  width: var(--board-size);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hud-item {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.hud-label {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.hud-value {
+  font-size: 18px;
+  font-weight: 800;
+  margin-top: 4px;
+}
+
+.title {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 0.5px;
+}
+
+.board-root {
+  position: relative;
+  width: var(--board-size);
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  background: #bbada0;
+  padding: 0;
+  overflow: hidden;
+  touch-action: none;
+}
+
+/* Outer tile (position only). */
+.tile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 6px;
+}
+
+/* Inner tile (value + styling + animations). */
+.tile-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  user-select: none;
+  transform: scale(1);
+}
+
+/* Animations */
+.tile-inner.tile--spawn-in {
+  animation: spawnIn var(--spawn-ms, 80ms) ease-out both;
+}
+
+.tile-inner.tile--merge-pop {
+  animation: mergePop var(--pop-ms, 100ms) ease-out both;
+}
+
+/* Overlays */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.35);
+  color: #f9f6f2;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease-out;
+}
+
+.overlay.overlay--visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.overlay-card {
+  width: min(320px, 86%);
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+  backdrop-filter: blur(6px);
+}
+
+.overlay-title {
+  font-size: 18px;
+  font-weight: 900;
+  margin: 0 0 8px 0;
+}
+
+.overlay-subtitle {
+  font-size: 13px;
+  opacity: 0.95;
+  margin: 0 0 14px 0;
+}
+
+.overlay-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  appearance: none;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 800;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.btn:active {
+  transform: scale(0.99);
+}
+
+@keyframes spawnIn {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes mergePop {
+  from {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
